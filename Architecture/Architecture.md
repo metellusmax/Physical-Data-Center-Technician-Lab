@@ -1,69 +1,69 @@
+# Lab Architecture
+
 ## Current Architecture
 
-The current lab consists of a physical Ubuntu Server connected
-to the home network through Gigabit Ethernet.
+The Physical Data Center Technician Lab consists of a Dell OptiPlex 7010 SFF running Ubuntu Server 24.04 LTS, connected to the home network through a NETGEAR GS308Ev4 managed switch.
 
-The server is remotely administered from a Windows laptop
-using SSH.
+The environment supports remote Linux administration, hardware maintenance, storage management, and network configuration.
+
+### Network Diagram
 
 ```mermaid
 flowchart TB
     Internet((Internet))
-    Router["Home Router<br/>Gateway: 10.0.0.1"]
-    Server["Dell OptiPlex 7010 SFF<br/>Ubuntu Server 24.04 LTS<br/>10.0.0.164"]
-    Laptop["Windows Laptop<br/>SSH Administration"]
+    Router["Xfinity XB8 Router<br/>Gateway: 10.0.0.1"]
+    Switch["NETGEAR GS308Ev4<br/>DCT-LAB-SW01<br/>Management: 10.0.0.152"]
+
+    Server["Dell OptiPlex 7010 SFF<br/>Ubuntu Server 24.04 LTS<br/>10 GB RAM | Dual 128 GB SSDs<br/>10.0.0.164"]
+    Laptop["Windows Laptop<br/>USB Ethernet / Wi-Fi<br/>SSH Administration"]
+    PS["PlayStation"]
 
     Internet --- Router
-    Router ---|"Cat6 Ethernet"| Server
-    Router -.-|"Home LAN"| Laptop
+    Router ---|"Port 1"| Switch
+    Switch ---|"Port 2"| PS
+    Switch ---|"Port 3"| Server
+    Switch ---|"Port 4"| Laptop
+    Router -.->|"Wi-Fi"| Laptop
     Laptop -.->|"SSH TCP/22"| Server
 ```
 
+---
 
+## Infrastructure Overview
 
---- 
+| Component | Configuration |
+|---|---|
+| Server | Dell OptiPlex 7010 SFF |
+| Processor | Intel Core i5-3470 |
+| Memory | 10 GB DDR3 |
+| Primary Storage | Samsung PM851 128 GB SSD (LVM) |
+| Secondary Storage | Patriot P210 128 GB SSD (ext4) |
+| Operating System | Ubuntu Server 24.04 LTS |
+| Network Switch | NETGEAR GS308Ev4 |
+| Home Router | Xfinity XB8 |
+| Networking | Gigabit Ethernet / DHCP |
+| Remote Administration | OpenSSH |
+| Additional Storage Mount | `/mnt/lab-storage` |
 
-## Target Architecture
+> IP addresses shown reflect the verified lab configuration and may change through DHCP.
 
-The planned architecture introduces a NETGEAR GS308E managed
-switch to support VLAN configuration, network segmentation,
-and additional infrastructure troubleshooting exercises.
+---
 
-```mermaid
-flowchart TB
-    Internet((Internet))
-    Router["Home Router / Gateway<br/>VLAN Routing:"]
-    Switch["NETGEAR GS308E<br/>8-Port Gigabit Managed Switch"]
+## VLAN Configuration Summary
 
-    Server["VLAN 10 - Server<br/>Dell OptiPlex 7010 SFF<br/>Ubuntu Server"]
-    Laptop["VLAN 20 - Management<br/>Windows Laptop"]
-    Test["VLAN 30 - Testing<br/>Future Lab Endpoint"]
+During Phase 6, VLAN 10 (`SERVER-LAB`) was configured using Advanced 802.1Q to isolate the Ubuntu Server and Windows laptop from the home network.
 
-    Internet --- Router
-    Router ---|"Network Uplink"| Switch
-
-    Switch ---|"Access Port - VLAN 10"| Server
-    Switch ---|"Access Port - VLAN 20"| Laptop
-    Switch -.->|"Optional - VLAN 30"| Test
-```
-
-### Planned Network Configuration
-
-| VLAN | Purpose | Status |
+| VLAN | Purpose | Ports |
 |---|---|---|
-| VLAN 10 | Server Infrastructure | Planned |
-| VLAN 20 | Management | Planned |
-| VLAN 30 | Network Testing | Optional |
+| VLAN 1 | Home Network | 1, 2, 5–8 |
+| VLAN 10 | Server Lab | 3, 4 |
 
-### Planned Implementation
+**Validation Completed:**
+- Configured VLAN membership and PVIDs.
+- Assigned static IP addresses within VLAN 10.
+- Verified same-VLAN connectivity using ping and SSH.
+- Confirmed VLAN isolation through connectivity and ARP testing.
 
-- [ ] Integrate NETGEAR GS308E.
-- [ ] Document switch port assignments.
-- [ ] Configure VLAN membership.
-- [ ] Test VLAN connectivity and isolation.
-- [ ] Configure inter-VLAN routing if supported.
-- [ ] Verify SSH access across the intended management path.
-- [ ] Document final network configuration.
+**Final State:** Normal home-network connectivity was restored using DHCP and PVID 1 on all ports. VLAN 10 remains saved on the switch but is not actively used for incoming untagged traffic on Ports 3 and 4.
 
-**Status:** Planned architecture. Configuration subject to hardware
-capabilities and connectivity testing.
+**Project Status: Completed**
