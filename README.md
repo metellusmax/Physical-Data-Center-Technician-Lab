@@ -4,6 +4,8 @@ A hands-on infrastructure lab focused on developing practical skills in hardware
 
 This project documents the deployment, configuration, troubleshooting, and maintenance of a physical Linux server using a Dell OptiPlex 7010 SFF.
 
+**Project Status: ✅ Completed**
+
 ## ⚙️ Lab Environment
 
 | Component | Specifications |
@@ -17,27 +19,26 @@ This project documents the deployment, configuration, troubleshooting, and maint
 | Network Switch | NETGEAR GS308E 8-Port Gigabit |
 | Networking | Gigabit Ethernet, DHCP |
 | Remote Administration | OpenSSH |
-
+| Home Router | Xfinity XB8 |
+| Storage Management | LVM, GPT, ext4 |
 ## 🌐 Current Architecture
 
-The lab currently operates as a physical Ubuntu Server connected to a home network through Ethernet.
+The lab consists of a physical Ubuntu Server connected to a home network through a NETGEAR GS308Ev4 managed switch.
 
-The server supports remote administration through SSH, Linux system management, and hardware maintenance.
+The server supports remote administration through SSH and includes two SATA SSDs for operating system and additional storage management.
 
-The NETGEAR GS308E managed switch will be integrated to support VLAN configuration, network segmentation, and additional networking exercises.
+During Phase 6, an isolated VLAN was configured and tested before restoring normal home-network connectivity.
 
 **Current Configuration**
-- Physical Ubuntu Server running on Dell OptiPlex 7010 SFF
-- Ethernet connectivity with DHCP
-- Remote administration through SSH
+- Ubuntu Server connected through Gigabit Ethernet
+- DHCP-based IPv4 addressing
+- Remote SSH administration
 - 10 GB DDR3 RAM
-- 128 GB SATA SSD
-- Secondary SSD installation and configuration
+- Dual 128 GB SATA SSDs
+- Secondary SSD mounted at `/mnt/lab-storage`
+- NETGEAR GS308Ev4 managed switch
 
-**Planned Expansion**
-- NETGEAR GS308E switch integration
-- VLAN configuration and network segmentation
-- Additional network troubleshooting exercises
+
 
 📁 [View Architecture Documentation](Architecture/Architecture.md)
 
@@ -50,8 +51,8 @@ The NETGEAR GS308E managed switch will be integrated to support VLAN configurati
 | [Phase 3](Phase-3-Networking/) | Network Cabling & Remote Administration | ✅ Complete |
 | [Phase 4](Phase-4-Hardware-Upgrades/) | RAM & Storage Upgrades | ✅ Complete |
 | [Phase 5](Phase-5-Storage-Administration/) | Linux Storage Administration | ✅ Complete |
-| [Phase 6](Phase-6-Switching-and-VLANs/) | Managed Switching & VLANs | ⏳ Planned |
-| [Phase 7](Phase-7-Final-Validation/) | Final Validation & Documentation | ⏳ Planned |
+| [Phase 6](Phase-6-Switching-and-VLANs/) | Managed Switching & VLANs | ✅ Complete |
+
 
 ## 🛠️ Technical Skills
 
@@ -62,28 +63,45 @@ The NETGEAR GS308E managed switch will be integrated to support VLAN configurati
 - BIOS configuration and troubleshooting
 
 **Networking**
-- Cat6 cable termination (T568B)
-- Ethernet connectivity testing
-- DHCP and TCP/IP configuration
-- SSH remote administration
+- Cat6 Ethernet termination and testing
+- Managed switch configuration
+- 802.1Q VLANs and PVIDs
+- DHCP and static IPv4 addressing
+- VLAN isolation and connectivity testing
 
 **Linux Administration**
 - Bare-metal Ubuntu Server deployment
-- Linux command-line administration
-- LVM and filesystem management
-- System updates and troubleshooting
+- SSH remote administration
+- Linux storage management
+- GPT partitioning and ext4 filesystems
+- LVM configuration
+- Persistent filesystem mounting
 
 **Infrastructure Operations**
 - Hardware inventory
+- Technical troubleshooting
 - System validation
+- Network configuration
 - Technical documentation
-- Troubleshooting and problem resolution
 
-## 🚀 Current Status
+## 🚀 Final Project Status
 
-Successfully deployed and configured a physical Ubuntu Server
-on a Dell OptiPlex 7010 SFF.
+Successfully deployed, upgraded, configured, and validated a physical Ubuntu Server environment.
 
-**Next Milestone:** Integrate the NETGEAR GS308E 8-Port Gigabit
-Easy Smart Managed Switch and begin VLAN configuration,
-network segmentation, and switch management exercises.
+Key accomplishments include:
+ 
+- Bare-metal Ubuntu Server installation
+- Memory upgrade from 4 GB to 10 GB
+- Secondary SATA SSD installation and configuration
+- Ethernet cable termination and testing
+- Remote SSH administration
+- Managed switch installation and configuration
+- VLAN 10 creation, connectivity testing, and isolation validation
+- Restoration of normal networking after VLAN testing
+- Successful post-reboot hardware and storage verification
+ 
+**All six project phases have been completed.**
+ 
+Detailed implementation steps, validation results, and screenshots are documented within the corresponding phase folders.
+
+
